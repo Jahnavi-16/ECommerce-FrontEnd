@@ -9,7 +9,7 @@ test("all storefront pages expose the shared navigation", () => {
   for (const page of pages) {
     assert.ok(existsSync(page), `${page} should exist`);
     const html = read(page);
-    assert.match(html, /<nav/i);
+    assert.match(html, /id="nav_bar"/i);
     assert.match(html, /index\.html/);
     assert.match(html, /shop\.html/);
     assert.match(html, /cart\.html/);
