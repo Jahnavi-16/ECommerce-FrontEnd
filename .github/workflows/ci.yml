@@ -24,3 +24,6 @@ jobs:
             grep -qi "<!doctype html>" "$page"
             grep -qi "<title>" "$page"
           done
+
+      - name: Run storefront smoke tests
+        run: node --test tests/storefront.test.mjs
