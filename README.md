@@ -43,3 +43,41 @@ Check the following flows after opening the site:
 - Select each product thumbnail and confirm the main image changes.
 - Open and close the mobile navigation at a narrow viewport.
 - Visit every page from the primary navigation and confirm local assets load.
+
+
+## Architecture
+
+The storefront keeps the pages static while separating responsibilities:
+
+```mermaid
+flowchart LR
+  Pages[Static HTML pages] --> Catalog[products.js catalog]
+  Catalog --> Cards[Product cards]
+  Cards --> Cart[cart.js]
+  Cart --> Storage[(localStorage)]
+  Shared[index.js] --> Nav[Navigation]
+  Shared --> Gallery[Product gallery]
+```
+
+- `products.js` owns the catalog and renders product cards.
+- `cart.js` owns add/remove/quantity interactions and persists cart state under `ecommerce-cart-v1`.
+- `index.js` owns shared navigation and gallery behavior.
+- The HTML files provide accessible page structure and load the shared scripts.
+
+## Tests
+
+Run the static storefront smoke tests with:
+
+```bash
+node --test tests/storefront.test.mjs
+```
+
+CI also checks JavaScript syntax and all seven HTML pages.
+
+## Roadmap
+
+- Add a small API for inventory and product search.
+- Add payment and order confirmation flows.
+- Add browser-level end-to-end tests for keyboard and mobile behavior.
+- Publish a hosted preview and connect a production domain.
+- Complete a WCAG-focused accessibility audit.
