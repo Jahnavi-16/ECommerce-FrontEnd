@@ -1161,3 +1161,13 @@ footer{
         padding: 20px;
     }
 }
+
+/* Shared storefront interaction states */
+.product-link { color: inherit; text-decoration: none; }
+.product-link:focus-visible, .cart:focus-visible, .remove-item:focus-visible, input:focus-visible { outline: 3px solid #088178; outline-offset: 3px; }
+.cart { border: 0; background: transparent; cursor: pointer; }
+.remove-item { border: 0; background: transparent; color: #c00; cursor: pointer; font-size: 1.5rem; }
+#cart-empty[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
